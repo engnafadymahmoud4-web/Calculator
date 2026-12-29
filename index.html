@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>حاسبات مجانية</title>
+<style>
+body{font-family:sans-serif;background:#f4f6f8;margin:0;padding:16px}
+h1{text-align:center}
+.card{background:#fff;border-radius:12px;padding:16px;margin:16px auto;max-width:420px;box-shadow:0 1px 4px #0002}
+input{width:100%;padding:10px;margin:6px 0;font-size:16px;box-sizing:border-box}
+button{width:100%;padding:12px;font-size:16px;background:#0a7;color:#fff;border:0;border-radius:8px}
+.res{margin-top:10px;font-weight:bold}
+</style>
+</head>
+<body>
+<h1>حاسبات مجانية</h1>
+
+<div class="card"><h2>حاسبة القسط</h2>
+<input id="a1" type="number" placeholder="المبلغ">
+<input id="a2" type="number" placeholder="نسبة الفائدة السنوية %">
+<input id="a3" type="number" placeholder="عدد الشهور">
+<button onclick="loan()">احسب</button><div class="res" id="r1"></div></div>
+
+<div class="card"><h2>حاسبة الخصم</h2>
+<input id="b1" type="number" placeholder="السعر الأصلي">
+<input id="b2" type="number" placeholder="نسبة الخصم %">
+<button onclick="disc()">احسب</button><div class="res" id="r2"></div></div>
+
+<div class="card"><h2>حاسبة الضريبة</h2>
+<input id="c1" type="number" placeholder="المبلغ">
+<input id="c2" type="number" placeholder="نسبة الضريبة %">
+<button onclick="tax()">احسب</button><div class="res" id="r3"></div></div>
+
+<script>
+function loan(){var p=+a1.value,r=+a2.value/1200,n=+a3.value;
+var m=r?p*r/(1-Math.pow(1+r,-n)):p/n;
+r1.innerText='القسط الشهري: '+m.toFixed(2)+' | الإجمالي: '+(m*n).toFixed(2)}
+function disc(){var p=+b1.value,d=+b2.value;
+r2.innerText='السعر بعد الخصم: '+(p-p*d/100).toFixed(2)}
+function tax(){var p=+c1.value,t=+c2.value;
+r3.innerText='قيمة الضريبة: '+(p*t/100).toFixed(2)+' | الإجمالي: '+(p+p*t/100).toFixed(2)}
+</script>
+</body>
+</html>
